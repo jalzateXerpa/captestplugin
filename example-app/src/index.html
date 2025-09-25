@@ -2,24 +2,118 @@
 <html lang="en" dir="ltr" class="hydrated">
   <head>
     <meta charset="UTF-8" />
-    <title>Example Capacitor App</title>
+    <title>Pokemon Plugin Test</title>
     <meta
       name="viewport"
       content="viewport-fit=cover, width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no"
     />
     <meta name="format-detection" content="telephone=no" />
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        max-width: 800px;
+        margin: 0 auto;
+        padding: 20px;
+        background-color: #f5f5f5;
+      }
+      .container {
+        background-color: white;
+        padding: 30px;
+        border-radius: 10px;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+      }
+      h1 {
+        color: #333;
+        text-align: center;
+        margin-bottom: 30px;
+      }
+      .button-group {
+        display: flex;
+        gap: 15px;
+        margin-bottom: 30px;
+        flex-wrap: wrap;
+      }
+      button {
+        background-color: #4CAF50;
+        color: white;
+        padding: 12px 24px;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        font-size: 16px;
+        transition: background-color 0.3s;
+      }
+      button:hover {
+        background-color: #45a049;
+      }
+      .input-group {
+        margin-bottom: 20px;
+      }
+      label {
+        display: block;
+        margin-bottom: 5px;
+        font-weight: bold;
+        color: #555;
+      }
+      input[type="number"] {
+        width: 100%;
+        padding: 10px;
+        border: 2px solid #ddd;
+        border-radius: 5px;
+        font-size: 16px;
+        box-sizing: border-box;
+      }
+      input[type="number"]:focus {
+        border-color: #4CAF50;
+        outline: none;
+      }
+      #pokemonResult {
+        margin-top: 20px;
+      }
+      .pokemon-card {
+        text-align: center;
+        padding: 20px;
+        border: 2px solid #4CAF50;
+        border-radius: 10px;
+        margin: 10px 0;
+        background-color: #f9f9f9;
+      }
+      .pokemon-card h3 {
+        color: #333;
+        margin-bottom: 10px;
+        text-transform: capitalize;
+      }
+      .pokemon-card p {
+        color: #666;
+        margin: 5px 0;
+      }
+      .pokemon-card img {
+        max-width: 200px;
+        height: auto;
+        margin: 10px 0;
+        border-radius: 5px;
+      }
+    </style>
   </head>
   <body>
-    <main>
-      <h1>Capacitor Test Plugin Project</h1>
-      <p>
-        This project can be used to test out the functionality of your plugin. Nothing in the
-        <em>example-app/</em> folder will be published to npm when using this template, so you can create away!
+    <div class="container">
+      <h1>🦄 Plugin de Pokémon - Capacitor</h1>
+      <p style="text-align: center; color: #666; margin-bottom: 30px;">
+        Prueba el plugin de Pokémon que hace llamadas a la API de PokeAPI
       </p>
-      <label for="echoInput">Echo Text:</label>
-      <input type="text" id="echoInput" name="echoInput" value="Hello World!" />
-      <button onclick="testEcho()">Click Me!</button>
-    </main>
+      
+      <div class="button-group">
+        <button onclick="getRandomPokemon()">🎲 Obtener Pokémon Aleatorio</button>
+      </div>
+      
+      <div class="input-group">
+        <label for="pokemonIdInput">ID del Pokémon (1-1010):</label>
+        <input type="number" id="pokemonIdInput" name="pokemonIdInput" placeholder="Ej: 25" min="1" max="1010" />
+        <button onclick="getPokemonById()" style="margin-top: 10px; width: 100%;">🔍 Buscar por ID</button>
+      </div>
+      
+      <div id="pokemonResult"></div>
+    </div>
 
     <script src="./js/example.js" type="module"></script>
   </body>

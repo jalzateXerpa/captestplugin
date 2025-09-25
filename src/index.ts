@@ -1,10 +1,10 @@
 import { registerPlugin } from '@capacitor/core';
 
-import type { ExamplePlugin } from './definitions';
+import type { PokemonPlugin } from './definitions';
 
-const Example = registerPlugin<ExamplePlugin>('Example', {
-  web: () => import('./web').then((m) => new m.ExampleWeb()),
+const Pokemon = registerPlugin<PokemonPlugin>('Pokemon', {
+  web: () => import('./web').then((m) => new m.PokemonWeb()),
 });
 
 export * from './definitions';
-export { Example };
+export { Pokemon };

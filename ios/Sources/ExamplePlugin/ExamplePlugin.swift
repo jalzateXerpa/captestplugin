@@ -5,19 +5,15 @@ import Capacitor
  * Please read the Capacitor iOS Plugin Development Guide
  * here: https://capacitorjs.com/docs/plugins/ios
  */
-@objc(ExamplePlugin)
-public class ExamplePlugin: CAPPlugin, CAPBridgedPlugin {
-    public let identifier = "ExamplePlugin"
-    public let jsName = "Example"
+@objc(PokemonPlugin)
+public class PokemonPlugin: CAPPlugin, CAPBridgedPlugin {
+    public let identifier = "PokemonPlugin"
+    public let jsName = "Pokemon"
     public let pluginMethods: [CAPPluginMethod] = [
-        CAPPluginMethod(name: "echo", returnType: CAPPluginReturnPromise)
+        CAPPluginMethod(name: "getRandomPokemon", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "getPokemonById", returnType: CAPPluginReturnPromise)
     ]
-    private let implementation = Example()
-
-    @objc func echo(_ call: CAPPluginCall) {
-        let value = call.getString("value") ?? ""
-        call.resolve([
-            "value": implementation.echo(value)
-        ])
-    }
+    
+    // No implementamos métodos aquí - Capacitor automáticamente usará la implementación web
+    // cuando no hay implementación nativa específica
 }
